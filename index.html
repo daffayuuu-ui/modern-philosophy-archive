@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Modern Philosophy Archive — Thinking Beyond Civilization</title>
+  <meta name="description" content="Modern Philosophy Archive adalah perpustakaan intelektual digital untuk Nietzsche, Heidegger, Camus, Foucault, Deleuze, filsafat teknologi, AI, cinema, dan eksistensialisme." />
+  <meta property="og:title" content="Modern Philosophy Archive" />
+  <meta property="og:description" content="Thinking Beyond Civilization — a contemplative digital archive of modern philosophy." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#080808" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23080808'/%3E%3Cpath d='M12 50V14h10c7 0 11 4 11 10 0 4-2 7-6 9 6 1 10 5 10 11 0 7-5 12-14 12H12zm8-22h3c4 0 6-2 6-5s-2-5-6-5h-3v10zm0 18h5c5 0 8-2 8-6s-3-6-8-6h-5v12z' fill='%23d5b66b'/%3E%3Cpath d='M42 14h10v36H42z' fill='%23efece3' opacity='.85'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="orb orb-b" aria-hidden="true"></div>
+  <div id="progress"></div>
+
+  <header class="site-header glass">
+    <a class="brand" href="#top" aria-label="Modern Philosophy Archive home">
+      <span class="brand-mark">MPA</span>
+      <span>
+        <strong>Modern Philosophy Archive</strong>
+        <small>Thinking Beyond Civilization</small>
+      </span>
+    </a>
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      <a href="#history">History</a>
+      <a href="#concepts">Concepts</a>
+      <a href="#assistant">AI Assistant</a>
+      <a href="#library">Library</a>
+      <a href="#cinema">Cinema</a>
+      <a href="#future">AI Future</a>
+    </nav>
+    <div class="header-actions">
+      <button class="ghost-btn" id="soundBtn" aria-pressed="false">Ambient</button>
+      <button class="ghost-btn" id="themeBtn" aria-pressed="false">Light</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <nav class="mobile-panel glass" id="mobilePanel" aria-label="Mobile navigation">
+    <a href="#history">History</a>
+    <a href="#concepts">Concepts</a>
+    <a href="#assistant">AI Assistant</a>
+    <a href="#library">Library</a>
+    <a href="#cinema">Cinema</a>
+    <a href="#quotes">Quotes</a>
+    <a href="#future">AI Future</a>
+  </nav>
+
+  <main id="top">
+    <section class="hero section-pad">
+      <div class="hero-video" aria-hidden="true"></div>
+      <div class="hero-content reveal">
+        <p class="eyebrow">Digital library · cinematic archive · existential museum</p>
+        <h1>Modern Philosophy Archive</h1>
+        <p class="subtitle">Thinking Beyond Civilization</p>
+        <blockquote id="heroQuote">“He who has a why to live can bear almost any how.” — Friedrich Nietzsche</blockquote>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#history">Explore Philosophy</a>
+          <a class="secondary-btn" href="#library">Enter Archive</a>
+        </div>
+      </div>
+      <aside class="hero-card glass reveal delay-1">
+        <span>Today’s question</span>
+        <h2>Can consciousness be archived?</h2>
+        <p>From phenomenology to artificial intelligence, this archive treats thought as an atmosphere: lived, interpreted, disputed, and never fully exhausted.</p>
+      </aside>
+    </section>
+
+    <section class="section-pad intro-grid">
+      <article class="glass stat-card reveal">
+        <span>12</span>
+        <p>major philosophers mapped through influence, rupture, critique, and inheritance.</p>
+      </article>
+      <article class="glass stat-card reveal delay-1">
+        <span>10</span>
+        <p>core concepts explained across beginner, intermediate, and advanced levels.</p>
+      </article>
+      <article class="glass stat-card reveal delay-2">
+        <span>6</span>
+        <p>cinematic essays connecting film language with metaphysics, memory, and death.</p>
+      </article>
+    </section>
+
+    <section class="section-pad" id="history">
+      <div class="section-heading reveal">
+        <p class="eyebrow">I. History of Modern Philosophy</p>
+        <h2>Timeline of rupture, anxiety, freedom, language, and power.</h2>
+        <p>Click a philosopher to open an archival dossier: core concepts, influence, critique, signature quote, and relational context.</p>
+      </div>
+      <div class="timeline" id="timeline"></div>
+      <div class="graph-wrap glass reveal">
+        <div class="graph-header">
+          <div>
+            <p class="eyebrow">Influence map</p>
+            <h3>Constellation of modern thought</h3>
+          </div>
+          <p>Nietzsche fractures morality; Heidegger reopens Being; Foucault historicizes power; Deleuze converts thought into becoming.</p>
+        </div>
+        <div id="influenceGraph" class="influence-graph" aria-label="Philosopher influence graph"></div>
+      </div>
+    </section>
+
+    <section class="section-pad" id="concepts">
+      <div class="section-heading reveal">
+        <p class="eyebrow">II. Philosophical Concept Explorer</p>
+        <h2>Ideas as living nodes, not textbook definitions.</h2>
+        <p>Select a concept, then shift the difficulty layer. Each entry includes real-world examples and visual metaphors.</p>
+      </div>
+      <div class="concept-layout">
+        <div class="concept-nodes glass reveal" id="conceptNodes"></div>
+        <article class="concept-detail glass reveal delay-1">
+          <div class="level-tabs" role="tablist" aria-label="Explanation level">
+            <button class="active" data-level="beginner">Beginner</button>
+            <button data-level="intermediate">Intermediate</button>
+            <button data-level="advanced">Advanced</button>
+          </div>
+          <h3 id="conceptTitle">Nihilism</h3>
+          <p id="conceptBody"></p>
+          <div class="concept-meta">
+            <div>
+              <span>Real world</span>
+              <p id="conceptExample"></p>
+            </div>
+            <div>
+              <span>Visual metaphor</span>
+              <p id="conceptMetaphor"></p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-pad" id="assistant">
+      <div class="section-heading reveal">
+        <p class="eyebrow">III. AI Philosophy Assistant</p>
+        <h2>A local philosophical companion with streaming-style replies.</h2>
+        <p>This demo remembers chat on your browser. Connect a real AI API later to make it fully intelligent.</p>
+      </div>
+      <div class="assistant-grid">
+        <aside class="mode-card glass reveal">
+          <h3>Modes</h3>
+          <button class="mode active" data-mode="akademik">Akademik</button>
+          <button class="mode" data-mode="puitis">Puitis</button>
+          <button class="mode" data-mode="sederhana">Sederhana</button>
+          <button class="mode" data-mode="debat">Debat filosofis</button>
+          <div class="memory-note">
+            <span>Memory</span>
+            <p>Riwayat tersimpan lokal di browser. Tidak dikirim ke server.</p>
+          </div>
+        </aside>
+        <section class="chat-shell glass reveal delay-1" aria-label="AI philosophy chat">
+          <div class="chat-log" id="chatLog"></div>
+          <form class="chat-form" id="chatForm">
+            <input id="chatInput" type="text" placeholder="Tanyakan: apa bedanya Nietzsche dan Camus?" autocomplete="off" />
+            <button type="submit">Ask</button>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <section class="section-pad" id="library">
+      <div class="section-heading reveal">
+        <p class="eyebrow">IV. Digital Library</p>
+        <h2>Reading room for books, essays, manuscripts, notes, and quotes.</h2>
+        <p>Search the library, open text fragments, bookmark, and save notes. This static version uses browser storage.</p>
+      </div>
+      <div class="library-tools glass reveal">
+        <input id="searchInput" type="search" placeholder="Search Nietzsche, Being, absurdism, technology..." />
+        <button id="clearBookmarks">Clear bookmarks</button>
+      </div>
+      <div class="library-grid" id="libraryGrid"></div>
+      <article class="reader glass reveal" id="reader">
+        <div class="reader-head">
+          <div>
+            <p class="eyebrow">Reader</p>
+            <h3 id="readerTitle">Select an archive item</h3>
+          </div>
+          <button id="bookmarkBtn">Bookmark</button>
+        </div>
+        <p id="readerText">Choose a text from the library to enter dark reading mode.</p>
+        <label for="noteBox">Personal note</label>
+        <textarea id="noteBox" placeholder="Write a note, interpretation, or quote here..."></textarea>
+      </article>
+    </section>
+
+    <section class="section-pad" id="cinema">
+      <div class="section-heading reveal">
+        <p class="eyebrow">V. Philosophy Cinema</p>
+        <h2>Film as metaphysics in motion.</h2>
+        <p>Scene breakdowns, symbolism analysis, existential themes, and cinema essays shaped by Malick, Tarkovsky, Bergman, Kubrick, and Kaufman.</p>
+      </div>
+      <div class="cinema-grid" id="cinemaGrid"></div>
+    </section>
+
+    <section class="section-pad quotes-section" id="quotes">
+      <div class="section-heading reveal">
+        <p class="eyebrow">VI. Interactive Quotes Wall</p>
+        <h2>Floating typography for living aphorisms.</h2>
+        <p>Click a quote to open a deeper interpretation.</p>
+      </div>
+      <div class="quotes-wall glass reveal" id="quotesWall"></div>
+    </section>
+
+    <section class="section-pad" id="future">
+      <div class="section-heading reveal">
+        <p class="eyebrow">VII. Philosophy & AI Future</p>
+        <h2>AGI, consciousness, simulation, posthumanism, and ethics.</h2>
+        <p>A minimalist future lab for thinking about the next form of civilization.</p>
+      </div>
+      <div class="future-grid">
+        <article class="future-card glass reveal">
+          <span>AGI</span>
+          <h3>Instrumental reason becomes planetary.</h3>
+          <p>When intelligence detaches from biological limitation, ethics can no longer remain a footnote. Alignment becomes a metaphysical problem: what does it mean for value to be legible to a machine?</p>
+        </article>
+        <article class="future-card glass reveal delay-1">
+          <span>Consciousness</span>
+          <h3>The hard problem enters engineering.</h3>
+          <p>Philosophy of mind asks whether experience is computation, embodiment, biological emergence, or something still outside our conceptual grammar.</p>
+        </article>
+        <article class="future-card glass reveal delay-2">
+          <span>Posthumanism</span>
+          <h3>The human is no longer the final interface.</h3>
+          <p>Transhumanism dreams of enhancement; posthumanism asks whether “human” was always a historical construction, not a stable essence.</p>
+        </article>
+      </div>
+      <div class="neural glass reveal" aria-hidden="true">
+        <div class="pulse"></div><div class="pulse"></div><div class="pulse"></div><div class="pulse"></div><div class="pulse"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-pad">
+    <p>Modern Philosophy Archive · Thinking Beyond Civilization</p>
+    <p>Built as a contemplative digital archive for philosophy, cinema, literature, psychology, AI, and existential thought.</p>
+  </footer>
+
+  <dialog id="modal" class="modal glass">
+    <button id="closeModal" class="modal-close" aria-label="Close">×</button>
+    <div id="modalContent"></div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "Modern Philosophy Archive",
+  "short_name": "MPA",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#070707",
+  "theme_color": "#080808",
+  "description": "Thinking Beyond Civilization — digital archive of modern philosophy.",
+  "icons": []
+}
